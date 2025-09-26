@@ -1,0 +1,21 @@
+[package]
+name = "mnist"
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+readme = "README.md"
+publish = false
+
+[dependencies]
+burn-duckdb = { path = "../../crates/burn-duckdb", version = "0.1.0" }
+
+burn.workspace = true
+# huggingface required image formats: https://github.com/huggingface/hub-docs/blob/main/docs/hub/datasets-image.md#only-images
+image = { version = "0.25.8", features = [
+    "bmp",
+    "png",
+    "tiff",
+    "webp",
+    "jpeg",
+], default-features = false }
+tokio = { workspace = true, features = ["fs", "macros", "rt-multi-thread"] }

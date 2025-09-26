@@ -1,0 +1,23 @@
+[package]
+name = "burn-duckdb"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+description = "DuckDB integration for Burn"
+documentation = "http://docs.rs/burn-duckdb/"
+repository.workspace = true
+homepage = "https://github.com/FlorianDevP/burn-datasets/tree/main/crates/burn-duckdb"
+keywords = ["duckdb", "burn", "machine-learning"]
+license.workspace = true
+categories = ["science", "ml", "database"]
+readme = "README.md"
+
+[features]
+default = ["bundled"]
+bundled = ["duckdb/bundled"]
+
+[dependencies]
+thiserror.workspace = true
+burn-dataset.workspace = true
+r2d2.workspace = true
+duckdb.workspace = true

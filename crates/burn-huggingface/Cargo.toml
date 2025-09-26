@@ -1,0 +1,41 @@
+[package]
+name = "burn-huggingface"
+version = "0.1.0"
+edition.workspace = true
+authors.workspace = true
+description = "Hugging Face Datasets integration for Burn"
+documentation = "http://docs.rs/burn-huggingface/"
+repository.workspace = true
+homepage = "https://github.com/FlorianDevP/burn-datasets/tree/main/crates/burn-huggingface"
+keywords = ["hugging-face", "duckdb", "burn", "machine-learning"]
+license.workspace = true
+categories = ["science", "ml", "database"]
+readme = "README.md"
+
+[features]
+default = []
+bundled = ["duckdb/bundled"]
+
+[dependencies]
+burn-duckdb = { path = "../burn-duckdb", version = "0.1.0" }
+
+thiserror.workspace = true
+r2d2.workspace = true
+duckdb.workspace = true
+tokio.workspace = true
+
+serde = { version = "1.0.226", features = ["derive"] }
+serde_json = "1.0.145"
+dirs = "6.0.0"
+trauma = { version = "2.3.0", features = ["rustls"] }
+# try to match trauma dependencies
+reqwest = { version = "0.12.4", default-features = false, features = [
+    "charset",
+    "http2",
+    "system-proxy",
+    "stream",
+    "socks",
+    "rustls-tls",
+] }
+reqwest-middleware = "0.4.2"
+reqwest-retry = "0.7.0"

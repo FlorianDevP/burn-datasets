@@ -1,0 +1,32 @@
+[workspace]
+resolver = "3"
+
+members = ["crates/*", "examples/*"]
+
+[workspace.package]
+edition = "2024"
+authors = ["Florian Stemmler <florian.stemmler@outlook.de>"]
+repository = "https://github.com/FlorianDevP/burn-datasets"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+thiserror = "2.0.16"
+burn-dataset = { version = "0.18.0", default-features = false }
+r2d2 = "0.8.9"                                                                # same version as duckdb
+duckdb = { version = "1.4.0", features = ["r2d2"], default-features = false }
+tokio = { version = "1.45.1", features = ["fs"] }
+
+#[workspace.dev-dependencies]
+burn = { version = "0.18.0", features = [
+    "std",
+    "tui",
+    "train",
+    "metrics",
+    "dataset",
+    "vision",
+    "wgpu",
+    "fusion",
+], default-features = false }
+
+[profile.dev]
+debug = "line-tables-only"
