@@ -13,24 +13,42 @@ use burn::{
 use std::path::PathBuf;
 
 fn main() {
-    type MyBackend = Wgpu<f32, i32>;
+    type Backend = Wgpu<f32, i32>;
 
     let device = burn::backend::wgpu::WgpuDevice::default();
     let artifact_dir = PathBuf::from_iter([".", "train-artifacts", "mnist"]);
 
-    type MyAutodiffBackend = Autodiff<MyBackend>;
-    crate::training::train::<MyAutodiffBackend>(
-        &artifact_dir,
-        TrainingConfig::new(ModelConfig::new(10, 512), AdamConfig::new()),
-        device.clone(),
-    );
+    // check args for train or infer
+    let args: Vec<String> = std::env::args().collect();
 
-    // Infer the model
-    inference::infer::<MyBackend>(
-        &artifact_dir,
-        device,
-        burn::data::dataset::vision::MnistDataset::test()
-            .get(42)
-            .unwrap(),
-    );
+    match (args.get(1).map(|arg| arg.as_str()), args.get(2)) {
+        (Some("train"), _) => {
+            type AutodiffBackend = Autodiff<Backend>;
+            crate::training::train::<AutodiffBackend>(
+                &artifact_dir,
+                TrainingConfig::new(ModelConfig::new(10, 512), AdamConfig::new()),
+                device,
+            );
+        }
+        (Some("infer"), Some(arg)) => {
+            let index = arg
+                .parse::<usize>()
+                .expect("The second parameter should be a number");
+            // Infer the model
+            inference::infer::<Backend>(
+                &artifact_dir,
+                device,
+                burn::data::dataset::vision::MnistDataset::test()
+                    .get(index)
+                    .unwrap(),
+            );
+        }
+        (Some("print"), _) => {
+            // Print the model
+            let device = Default::default();
+            let model = ModelConfig::new(10, 512).init::<Backend>(&device);
+            println!("{model}");
+        }
+        _ => println!("Usage: mnist <train|infer|print>"),
+    }
 }
