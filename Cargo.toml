@@ -13,7 +13,7 @@ license = "MIT OR Apache-2.0"
 thiserror = "2.0.16"
 burn-dataset = { version = "0.18.0", default-features = false }
 r2d2 = "0.8.9"                                                                # same version as duckdb
-duckdb = { version = "1.4.0", features = ["r2d2"], default-features = false }
+duckdb = { version = "1.4.1", features = ["r2d2"], default-features = false }
 tokio = { version = "1.45.1", features = ["fs"] }
 
 #[workspace.dev-dependencies]
