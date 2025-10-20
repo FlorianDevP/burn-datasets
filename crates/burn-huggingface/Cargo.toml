@@ -29,7 +29,7 @@ serde_json = "1.0.145"
 dirs = "6.0.0"
 trauma = { version = "2.3.0", features = ["rustls"] }
 # try to match trauma dependencies
-reqwest = { version = "0.12.4", default-features = false, features = [
+reqwest = { version = "0.12.24", default-features = false, features = [
     "charset",
     "http2",
     "system-proxy",
